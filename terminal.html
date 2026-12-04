@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find your way around Skyline Airport's international, domestic and regional terminals.">
+  <title>Terminal Guide | Skyline International Airport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <div class="progress"><i></i></div>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand" href="index.html"><i class="fa-solid fa-plane"></i><span>Skyline International Airport</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="flights.html">Flights</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="services.html">Services</a></li><li><a class="active" href="terminal.html">Terminal Guide</a></li><li><a href="about.html#contact">Contact</a></li></ul>
+  </nav>
+  <header class="page-hero">
+    <svg class="route" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-50 180 C300 540 520 520 780 250 S1210 100 1490 500"/><circle r="7" fill="#fff"><animateMotion dur="16s" repeatCount="indefinite" path="M-50 180 C300 540 520 520 780 250 S1210 100 1490 500"/></circle></svg>
+    <div class="hero-copy"><p class="eyebrow">A shorter walk to what matters</p><h1>Find your<br>way through.</h1><p class="hero-intro">Three clear terminals, helpful signs and connected transport make it easier to focus on where you’re headed—not how to get there.</p><div class="hero-actions"><a class="button light" href="#terminals">Explore terminals <i class="fa-solid fa-arrow-down"></i></a><a class="button outline" href="flights.html">Check your gate</a></div></div>
+    <div class="hero-note"><i class="fa-solid fa-arrow-down"></i> From check-in to gate, made clear</div>
+  </header>
+  <main>
+    <section class="section" id="terminals"><div class="container">
+      <div class="section-heading reveal"><div><p class="kicker">The Skyline layout</p><h2>Three terminals. One easy-to-follow airport.</h2></div><p>Start by checking the terminal listed on your airline booking. Once inside, follow overhead signs for check-in, security and your gate.</p></div>
+      <div class="info-grid">
+        <article class="info-card terminal-card reveal" style="--card-a:#0a3d7a;--card-b:#149bea"><div><span class="card-icon"><i class="fa-solid fa-earth-americas"></i></span><div class="terminal-label">A</div></div><div><h3>International</h3><p>Gates A1–A24 · Long-haul departures, passport control and the main duty-free hall. Around eight minutes on foot from check-in.</p></div></article>
+        <article class="info-card terminal-card reveal" style="--delay:.08s;--card-a:#14316b;--card-b:#4a7fdc"><div><span class="card-icon"><i class="fa-solid fa-house"></i></span><div class="terminal-label">B</div></div><div><h3>Domestic</h3><p>Gates B1–B18 · Domestic and short-haul flights, with check-in and departures close together. Around four minutes to the gates.</p></div></article>
+        <article class="info-card terminal-card reveal" style="--delay:.16s;--card-a:#0f4258;--card-b:#2bb3a3"><div><span class="card-icon"><i class="fa-solid fa-route"></i></span><div class="terminal-label">C</div></div><div><h3>Regional</h3><p>Gates C1–C10 · Regional and charter services, with convenient drop-off nearby. Around two minutes from check-in.</p></div></article>
+      </div>
+    </div></section>
+    <section class="section" style="background:#edf4fa"><div class="container">
+      <div class="section-heading reveal"><div><p class="kicker">A calmer route through</p><h2>Make each step feel a little simpler.</h2></div><p>Allow enough time for your airline’s check-in deadline, security and the walk to your gate. If you need help, airport staff are happy to point you in the right direction.</p></div>
+      <div class="timeline">
+        <article class="timeline-item reveal"><strong>01 · Check in</strong><p>Confirm your airline and terminal before you travel. Use the airport signs to find the right counter or self-service bag drop.</p></article>
+        <article class="timeline-item reveal" style="--delay:.08s"><strong>02 · Clear security</strong><p>Keep travel documents close and follow the instructions at the security checkpoint.</p></article>
+        <article class="timeline-item reveal" style="--delay:.16s"><strong>03 · Find your gate</strong><p>Check the flight screens for the latest gate assignment and allow time for the walk.</p></article>
+        <article class="timeline-item reveal" style="--delay:.24s"><strong>04 · Board with ease</strong><p>Stay near your gate when boarding approaches and have your boarding pass ready.</p></article>
+      </div>
+    </div></section>
+    <section class="band"><div class="band-inner reveal"><div><p class="kicker">Getting to Skyline</p><h2>Choose the arrival that works for you.</h2><p>Rail, bus, taxi, car hire and parking all connect through the central transport hub.</p></div><a class="button light" href="services.html">Explore airport services <i class="fa-solid fa-arrow-right"></i></a></div></section>
+  </main>
+  <footer class="site-footer"><div class="container"><div class="footer-top"><div class="footer-brand"><a class="brand" href="index.html"><i class="fa-solid fa-plane"></i><span>Skyline International Airport</span></a><p>A little more time for what matters. Welcome to a simpler way through the airport.</p></div><div class="footer-links"><div><h3>Plan your trip</h3><a href="flights.html">Flights</a><a href="destinations.html">Destinations</a><a href="terminal.html">Terminal guide</a></div><div><h3>At Skyline</h3><a href="services.html">Passenger services</a><a href="about.html">About us</a><a href="about.html#contact">Contact</a></div></div></div><div class="footer-bottom"><span>© 2026 Skyline International Airport</span><a href="index.html">Back to home</a></div></div></footer>
+  <script src="pages.js"></script>
+</body>
+</html>

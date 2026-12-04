@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check Skyline Airport departures, arrivals, gates and live flight status.">
+  <title>Flights & Status | Skyline International Airport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <div class="progress"><i></i></div>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand" href="index.html"><i class="fa-solid fa-plane"></i><span>Skyline International Airport</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li><li><a class="active" href="flights.html">Flights</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="services.html">Services</a></li><li><a href="terminal.html">Terminal Guide</a></li><li><a href="about.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <header class="page-hero">
+    <svg class="route" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-50 610 C340 550 460 180 850 300 S1190 540 1500 110"/><circle r="7" fill="#fff"><animateMotion dur="15s" repeatCount="indefinite" path="M-50 610 C340 550 460 180 850 300 S1190 540 1500 110"/></circle></svg>
+    <div class="hero-copy"><p class="eyebrow">Every departure, clearly</p><h1>Your next move,<br>in view.</h1><p class="hero-intro">A calmer trip starts with knowing what comes next. Check the board, find your gate and give yourself room to enjoy the journey.</p><div class="hero-actions"><a class="button light" href="#flight-status">View flight board <i class="fa-solid fa-arrow-down"></i></a><a class="button outline" href="services.html">Plan your airport visit</a></div></div>
+    <div class="hero-note"><i class="fa-solid fa-arrow-down"></i> The details that keep you moving</div>
+  </header>
+  <main>
+    <section class="section" id="flight-status">
+      <div class="container">
+        <div class="section-heading reveal"><div><p class="kicker">Today's board</p><h2>One clear view of your flight.</h2></div><p>Times and gate assignments can change. Please check the airport screens when you arrive, and listen for announcements close to departure.</p></div>
+        <div class="flight-tools reveal">
+          <div class="flight-tabs" role="group" aria-label="Show departures or arrivals"><button class="active" type="button" data-kind="departure">Departures</button><button type="button" data-kind="arrival">Arrivals</button></div>
+          <input class="flight-search" type="search" placeholder="Search flight, city or gate" aria-label="Search flights">
+        </div>
+        <div class="flight-table-wrap reveal">
+          <table class="flight-table"><thead><tr><th>Time</th><th>Flight</th><th>Destination / origin</th><th>Gate</th><th>Status</th></tr></thead><tbody>
+            <tr data-kind="departure"><td>08:20</td><td>SK 214</td><td>Dubai</td><td>A14</td><td><span class="status boarding">Boarding</span></td></tr>
+            <tr data-kind="departure"><td>09:05</td><td>SK 318</td><td>London</td><td>A09</td><td><span class="status">On time</span></td></tr>
+            <tr data-kind="departure"><td>09:40</td><td>SK 502</td><td>Paris</td><td>A21</td><td><span class="status">On time</span></td></tr>
+            <tr data-kind="departure"><td>10:15</td><td>SK 077</td><td>New York</td><td>A03</td><td><span class="status delayed">Delayed</span></td></tr>
+            <tr data-kind="departure"><td>11:00</td><td>SK 640</td><td>Singapore</td><td>A18</td><td><span class="status">On time</span></td></tr>
+            <tr data-kind="arrival"><td>08:12</td><td>SK 118</td><td>Frankfurt</td><td>2</td><td><span class="status landed">Landed</span></td></tr>
+            <tr data-kind="arrival"><td>08:45</td><td>SK 340</td><td>Doha</td><td>4</td><td><span class="status">On time</span></td></tr>
+            <tr data-kind="arrival"><td>09:20</td><td>SK 451</td><td>Toronto</td><td>1</td><td><span class="status">On time</span></td></tr>
+            <tr data-kind="arrival"><td>09:55</td><td>SK 762</td><td>Nairobi</td><td>3</td><td><span class="status">On time</span></td></tr>
+            <tr data-kind="arrival"><td>10:30</td><td>SK 289</td><td>Madrid</td><td>2</td><td><span class="status delayed">Delayed</span></td></tr>
+          </tbody></table><p class="empty-state">No flights match that search. Try another flight number or city.</p>
+        </div>
+      </div>
+    </section>
+    <section class="band"><div class="band-inner reveal"><div><p class="kicker">A little preparation goes a long way</p><h2>Know your terminal before you leave home.</h2><p>Find your check-in area, transport options and the quickest way to your gate.</p></div><a class="button light" href="terminal.html">Explore the terminal guide <i class="fa-solid fa-arrow-right"></i></a></div></section>
+    <section class="section"><div class="container info-grid">
+      <article class="info-card reveal"><span class="card-icon"><i class="fa-solid fa-clock"></i></span><h3>Arrive with breathing room</h3><p>For international travel, plan to arrive around three hours before departure. For domestic journeys, two hours is a helpful guide.</p></article>
+      <article class="info-card reveal" style="--delay:.08s"><span class="card-icon"><i class="fa-solid fa-bell"></i></span><h3>Keep an eye on updates</h3><p>Gate and boarding times may shift as the day unfolds. Check your airline's latest message and the airport screens regularly.</p></article>
+      <article class="info-card reveal" style="--delay:.16s"><span class="card-icon"><i class="fa-solid fa-suitcase"></i></span><h3>Make security easier</h3><p>Have your travel documents ready and check your airline's baggage rules before packing. It saves time for everyone in line.</p></article>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container"><div class="footer-top"><div class="footer-brand"><a class="brand" href="index.html"><i class="fa-solid fa-plane"></i><span>Skyline International Airport</span></a><p>A little more time for what matters. Welcome to a simpler way through the airport.</p></div><div class="footer-links"><div><h3>Plan your trip</h3><a href="flights.html">Flights</a><a href="destinations.html">Destinations</a><a href="terminal.html">Terminal guide</a></div><div><h3>At Skyline</h3><a href="services.html">Passenger services</a><a href="about.html">About us</a><a href="about.html#contact">Contact</a></div></div></div><div class="footer-bottom"><span>© 2026 Skyline International Airport</span><a href="index.html">Back to home</a></div></div></footer>
+  <script src="pages.js"></script>
+</body>
+</html>

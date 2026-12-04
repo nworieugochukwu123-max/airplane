@@ -1,0 +1,29 @@
+/* Skyline loader: same sky as the hero, lifts away like the sections that slide over it */
+#sky-loader{position:fixed;inset:0;z-index:9999;overflow:hidden;color:#fff;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:linear-gradient(180deg,#04213f 0%,#0a4a84 40%,#1b86cc 72%,#a9dcf8 100%);border-radius:0 0 40px 40px;transition:transform .95s cubic-bezier(.77,0,.18,1) .12s,border-radius .95s cubic-bezier(.77,0,.18,1);will-change:transform}
+#sky-loader::before{content:"";position:absolute;left:-5%;right:-5%;bottom:0;height:50%;background:radial-gradient(55% 75% at 18% 105%,#fff 0,transparent 70%),radial-gradient(45% 65% at 62% 112%,rgba(255,255,255,.95) 0,transparent 70%),radial-gradient(35% 55% at 100% 100%,rgba(232,245,255,.95) 0,transparent 70%)}
+#sky-loader.sl-out{transform:translateY(-100%)}
+
+/* leaving a page: the curtain rises from the bottom, and the next page's loader lifts it away upward */
+#sky-loader.sl-leave{border-radius:34px 34px 0 0;transform:translateY(100%);transition:transform .6s cubic-bezier(.77,0,.18,1),border-radius .6s cubic-bezier(.77,0,.18,1)}
+#sky-loader.sl-leave.sl-go{transform:none;border-radius:0}
+
+.sl-in{position:absolute;inset:0;transition:opacity .4s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.sl-out .sl-in{opacity:0;transform:translateY(-24px)}
+
+.sl-brand{position:absolute;left:5%;top:0;height:calc(80px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700;white-space:nowrap}
+.sl-brand svg{width:28px;height:28px;transform:rotate(-10deg)}
+
+.sl-arc{position:absolute;left:50%;top:50%;width:min(560px,82vw);transform:translate(-50%,-56%);overflow:visible}
+
+.sl-foot{position:absolute;left:5%;right:5%;bottom:calc(5% + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:flex-end;gap:16px;color:#06284a}
+.sl-pct{font-size:clamp(84px,17vw,230px);font-weight:800;letter-spacing:-.06em;line-height:.8;font-variant-numeric:tabular-nums}
+.sl-pct i{font-style:normal;font-size:.28em;letter-spacing:0;margin-left:.08em}
+.sl-st{font-size:clamp(14px,1.6vw,18px);font-weight:600;padding-bottom:.4em;text-align:right}
+
+@media(max-width:850px){.sl-brand{height:calc(70px + env(safe-area-inset-top,0px))}}
+@media(max-width:500px){.sl-brand{font-size:14px}.sl-brand svg{width:23px;height:23px}}
+@media(prefers-reduced-motion:reduce){
+  #sky-loader{transition:opacity .3s;border-radius:0}
+  #sky-loader.sl-out{transform:none;opacity:0}
+  .sl-in{transition:none}.sl-out .sl-in{transform:none}
+}
