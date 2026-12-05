@@ -3,34 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#031931">
 <title>Skyline International Airport</title>
 <link rel="stylesheet" href="loader.css">
 <script src="loader.js"></script>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--navy-deep:3,25,49;--navy-overlay:2,22,42;--navy-dark:#06284a;--ink:#0b2545;--blue-bright:#149bea;--blue-bright-hover:#087fc5;--blue-light:#5bc1ff;--blue-lighter:#62c7ff;--blue-accent:#28a9ff;--blue-pale:#9edcff;--ease:cubic-bezier(.2,.7,.2,1)}
+:root{
+  --navy-deep:3,25,49;--navy-overlay:2,22,42;--navy-dark:#06284a;--ink:#0b2545;
+  --blue-bright:#149bea;--blue-bright-hover:#087fc5;--blue-light:#5bc1ff;--blue-lighter:#62c7ff;--blue-accent:#28a9ff;--blue-pale:#9edcff;
+  --gold:#e8d6a6;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --display:'Inter Tight','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 html,body{background:#eaf3fb;overscroll-behavior-y:none;scroll-behavior:smooth}
-body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#16324f;min-height:100%}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#16324f;min-height:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 button,input{font-family:inherit}
 :focus-visible{outline:2px solid var(--blue-light);outline-offset:3px}
+.grain::after{content:"";position:absolute;inset:0;background-image:var(--grain);pointer-events:none}
 
 /* ---------- cloud intro ---------- */
-.cloud-scroll{position:relative;height:600vh}
+.cloud-scroll{position:relative;z-index:0;height:900vh}
 .cloud-sticky{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;touch-action:pan-y}
 #cloudCanvas{display:block;width:100%;height:100%}
-.hero-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(88%,640px);height:140px;text-align:center;pointer-events:none}
-.hero-line{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(26px,6vw,50px);font-weight:700;line-height:1.2;color:#0b2545;text-shadow:0 4px 30px rgba(11,37,69,.18);opacity:0}
-.cloud-caption{position:absolute;left:50%;bottom:max(50px,env(safe-area-inset-bottom,0px) + 30px);transform:translateX(-50%);font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#16324f;opacity:.6;pointer-events:none;text-align:center;padding:0 20px;white-space:nowrap}
-.skip{position:absolute;right:max(20px,4%);top:calc(18px + env(safe-area-inset-top,0px));border:1px solid rgba(11,37,69,.3);background:rgba(255,255,255,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);font-size:13px;font-weight:600;padding:10px 18px;border-radius:30px;cursor:pointer;transition:background .3s}
+.hero-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(88%,680px);height:140px;text-align:center;pointer-events:none}
+.hero-line{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:clamp(28px,6vw,54px);font-weight:600;letter-spacing:-.03em;line-height:1.15;color:#0b2545;text-shadow:0 4px 30px rgba(11,37,69,.16);opacity:0}
+.cloud-caption{position:absolute;left:50%;bottom:max(50px,env(safe-area-inset-bottom,0px) + 30px);transform:translateX(-50%);font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#16324f;opacity:.6;pointer-events:none;text-align:center;padding:0 20px;white-space:nowrap}
+.skip{position:fixed;z-index:11;right:max(20px,5%);bottom:calc(24px + env(safe-area-inset-bottom,0px));border:1px solid rgba(11,37,69,.28);background:rgba(255,255,255,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);font-size:13px;font-weight:600;padding:11px 20px;border-radius:999px;cursor:pointer;transition:background .3s,color .3s,border-color .3s,opacity .4s}
 .skip:hover{background:#fff}
+.skip.dark{color:#fff;border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.08)}
+.skip.dark:hover{background:rgba(255,255,255,.2)}
+.skip.gone{opacity:0;pointer-events:none}
+
+/* ---------- globe ---------- */
+.globe-scroll{position:relative;z-index:1;height:360vh;height:360dvh;margin-top:-100vh;margin-top:-100dvh}
+.globe-sticky{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;color:#fff;background:radial-gradient(75% 80% at 70% 50%,#0d3d70 0%,#072b52 38%,#031931 100%);border-radius:var(--r,34px) var(--r,34px) 0 0;box-shadow:0 -30px 90px rgba(2,22,42,.45),inset 0 1px 0 rgba(255,255,255,.14)}
+#globeCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.glabels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.glabel{position:absolute;left:0;top:0;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.12em;color:#fff;background:rgba(6,40,74,.78);border:1px solid rgba(255,255,255,.22);white-space:nowrap;opacity:0;will-change:transform,opacity}
+.glabel.hub{color:var(--gold);border-color:rgba(232,214,166,.7)}
+.globe-copy{position:absolute;z-index:2;left:5%;bottom:calc(96px + env(safe-area-inset-bottom,0px));width:min(480px,42%);pointer-events:none}
+.gstage{position:absolute;left:0;bottom:0;width:100%;opacity:0;will-change:opacity,transform}
+.gstage h2{font-family:var(--display);font-size:clamp(32px,4.3vw,62px);line-height:1.03;letter-spacing:-.035em;font-weight:600}
+.gstage p{margin-top:16px;max-width:38ch;font-size:clamp(15px,1.4vw,18px);line-height:1.6;color:rgba(255,255,255,.72)}
+.globe-bar{position:absolute;z-index:2;left:5%;bottom:calc(52px + env(safe-area-inset-bottom,0px));width:min(480px,42%);height:1px;background:rgba(255,255,255,.16)}
+.globe-bar i{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
 
 /* ---------- hero ---------- */
-.hero{min-height:100vh;min-height:100dvh;position:relative;display:flex;flex-direction:column;color:#fff;overflow:hidden;background:linear-gradient(180deg,#04213f 0%,#0a4a84 36%,#1b86cc 66%,#a9dcf8 100%)}
+.hero{min-height:100vh;min-height:100dvh;position:relative;z-index:1;margin-top:-100vh;margin-top:-100dvh;display:flex;flex-direction:column;color:#fff;overflow:hidden;border-radius:var(--hr,34px) var(--hr,34px) 0 0;background:linear-gradient(180deg,#04213f 0%,#0a4a84 36%,#1b86cc 66%,#a9dcf8 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
 @media(min-width:851px) and (min-height:620px){.hero{position:sticky;top:0;z-index:1}}
 .haze{position:absolute;left:-5%;right:-5%;bottom:0;height:50%;pointer-events:none;background:radial-gradient(55% 75% at 18% 105%,#fff 0,transparent 70%),radial-gradient(45% 65% at 62% 112%,rgba(255,255,255,.95) 0,transparent 70%),radial-gradient(35% 55% at 100% 100%,rgba(232,245,255,.95) 0,transparent 70%);animation:drift 26s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translateX(4%)}}
@@ -38,96 +64,99 @@ button,input{font-family:inherit}
 .trail{fill:none;stroke:rgba(255,255,255,.55);stroke-width:2;stroke-dasharray:3 14;stroke-linecap:round;animation:dash 3s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-34}}
 
-nav{width:100%;height:calc(80px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 5% 0;display:flex;align-items:center;justify-content:space-between;z-index:10;position:fixed;top:0;color:#fff;transition:transform .6s var(--ease),background .4s,backdrop-filter .4s}
+nav{width:100%;height:calc(80px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 5% 0;display:flex;align-items:center;justify-content:space-between;z-index:10;position:fixed;top:0;color:#fff;transition:transform .6s var(--ease),background .4s,backdrop-filter .4s,box-shadow .4s}
 nav.away{transform:translateY(-100%)}
-nav.solid{background:rgba(6,40,74,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.logo{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700;white-space:nowrap}
-.logo i{font-size:28px;transform:rotate(-10deg)}
+nav.solid{background:rgba(3,25,49,.7);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);box-shadow:inset 0 -1px 0 rgba(255,255,255,.08)}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--display);font-size:17px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.logo i{font-size:26px;transform:rotate(-10deg)}
 .nav-links{display:flex;align-items:center;gap:35px;list-style:none}
-.nav-links a{color:#fff;text-decoration:none;font-size:13px;font-weight:500;position:relative;transition:.3s ease}
-.nav-links a:hover{color:var(--blue-lighter)}
-.nav-links a.active::after{content:"";position:absolute;left:0;bottom:-10px;width:100%;height:2px;background:var(--blue-accent)}
+.nav-links a{color:rgba(255,255,255,.86);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.01em;position:relative;transition:color .3s ease}
+.nav-links a:hover{color:#fff}
+.nav-links a.active{color:#fff}
+.nav-links a.active::after{content:"";position:absolute;left:0;bottom:-10px;width:100%;height:1px;background:var(--gold)}
 .nav-right{display:flex;align-items:center;gap:24px}
 .search{font-size:16px;cursor:pointer;transition:.3s}.search:hover{color:var(--blue-lighter)}
 .language{font-size:13px;cursor:pointer}.language i{font-size:9px;margin-left:4px}
-.check-in{padding:11px 24px;border:1px solid rgba(255,255,255,.8);border-radius:30px;color:#fff;text-decoration:none;font-size:13px;font-weight:500;transition:.3s ease}
-.check-in:hover{background:#fff;color:var(--navy-dark)}
+.check-in{padding:11px 24px;border:1px solid rgba(255,255,255,.55);border-radius:999px;color:#fff;text-decoration:none;font-size:13px;font-weight:500;transition:.3s ease}
+.check-in:hover{background:#fff;color:var(--navy-dark);border-color:#fff}
 .menu-btn{display:none;font-size:24px;cursor:pointer}
-.mobile-menu{display:none;position:fixed;top:calc(70px + env(safe-area-inset-top,0px));left:0;right:0;z-index:9;flex-direction:column;background:rgba(6,40,74,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:6px 6% calc(20px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 70px - env(safe-area-inset-top,0px));overflow-y:auto}
+.mobile-menu{display:none;position:fixed;top:calc(70px + env(safe-area-inset-top,0px));left:0;right:0;z-index:9;flex-direction:column;background:rgba(3,25,49,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:6px 6% calc(20px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 70px - env(safe-area-inset-top,0px));overflow-y:auto}
 .mobile-menu.open{display:flex}
 .mobile-menu a{color:#fff;text-decoration:none;font-size:15px;font-weight:500;padding:15px 2px;border-bottom:1px solid rgba(255,255,255,.12)}
-.mobile-menu a.active{color:var(--blue-lighter)}
-.mobile-menu .check-in{margin-top:14px;text-align:center;border-bottom:1px solid rgba(255,255,255,.8)}
+.mobile-menu a.active{color:var(--gold)}
+.mobile-menu .check-in{margin-top:14px;text-align:center;border-bottom:1px solid rgba(255,255,255,.55)}
 
 .hero-content{position:relative;z-index:2;flex:1;max-width:1000px;padding:calc(130px + env(safe-area-inset-top,0px)) 5% 40px}
-.hero h1{font-size:clamp(42px,8vw,124px);line-height:.95;font-weight:800;letter-spacing:-.045em;margin-bottom:28px}
+.hero h1{font-family:var(--display);font-size:clamp(44px,8vw,124px);line-height:.96;font-weight:600;letter-spacing:-.045em;margin-bottom:28px}
 .ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}.ln>span{display:block}
-.hero-description{max-width:480px;font-size:18px;line-height:1.65;color:rgba(255,255,255,.88);margin-bottom:34px}
-.hero-buttons{display:flex;align-items:center;gap:20px}
-.explore-btn{display:inline-flex;align-items:center;gap:15px;padding:15px 25px;background:var(--blue-bright);color:#fff;text-decoration:none;border-radius:9px;font-size:14px;font-weight:600;transition:.3s ease}
-.explore-btn:hover{background:var(--blue-bright-hover);transform:translateY(-2px)}
-.story-btn{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-size:14px}
-.play-icon{width:40px;height:40px;border:1px solid rgba(255,255,255,.8);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.3s}
+.hero-description{max-width:470px;font-size:18px;line-height:1.65;color:rgba(255,255,255,.82);margin-bottom:34px}
+.hero-buttons{display:flex;align-items:center;gap:22px}
+.explore-btn{display:inline-flex;align-items:center;gap:18px;padding:8px 8px 8px 26px;background:#fff;color:var(--navy-dark);text-decoration:none;border-radius:999px;font-size:14px;font-weight:600;transition:background .3s ease,transform .3s ease,box-shadow .3s}
+.explore-btn i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--navy-dark);color:#fff;font-size:12px;transition:transform .4s var(--ease)}
+.explore-btn:hover{background:var(--blue-pale);transform:translateY(-2px);box-shadow:0 14px 34px rgba(3,25,49,.28)}
+.explore-btn:hover i{transform:translateX(3px)}
+.story-btn{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-size:14px;font-weight:500}
+.play-icon{width:42px;height:42px;border:1px solid rgba(255,255,255,.6);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.3s}
 .story-btn:hover .play-icon{background:#fff;color:var(--navy-dark)}
 .play-icon i{font-size:11px;margin-left:2px}
 
-.hero .explore-btn{background:#fff;color:var(--navy-dark)}.hero .explore-btn:hover{background:var(--blue-pale)}
 /* the landing: headline lines rise out of a mask once the clouds clear, then everything else follows */
 html.js .hero-content>:not(h1),html.js .finder,html.js .chip{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
 html.js .ln>span{transform:translateY(112%);transition:transform 1.2s var(--ease) var(--d,0s)}
 html.js .landed .hero-content>:not(h1),html.js .landed .finder,html.js .landed .chip{opacity:1;transform:none}
 html.js .landed .ln>span{transform:none}
 
-.chip{position:absolute;z-index:2;right:5%;top:32%;display:flex;align-items:center;gap:14px;padding:14px 20px 14px 14px;border-radius:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;text-decoration:none;font-size:14px;line-height:1.4}
+.chip{position:absolute;z-index:2;right:5%;top:32%;display:flex;align-items:center;gap:14px;padding:14px 22px 14px 14px;border-radius:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 20px 50px rgba(3,25,49,.2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;text-decoration:none;font-size:14px;line-height:1.4}
 .chip i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff;color:var(--navy-dark)}
-.chip b{display:block;font-size:16px}.chip small{opacity:.85}
+.chip b{display:block;font-size:16px;font-weight:600}.chip small{opacity:.85}
 @media(max-width:1100px){.chip{display:none}}
 
-.finder{position:relative;z-index:3;max-width:1080px;margin:0 5% calc(64px + env(safe-area-inset-bottom,0px));background:rgba(6,40,74,.8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.16);border-radius:26px;box-shadow:0 30px 80px rgba(3,25,49,.4);padding:8px}
+.finder{position:relative;z-index:3;max-width:1080px;margin:0 5% calc(64px + env(safe-area-inset-bottom,0px));background:rgba(4,30,58,.78);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);border:1px solid rgba(255,255,255,.14);border-radius:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 40px 90px rgba(3,25,49,.45);padding:8px}
 .ftabs{display:flex;gap:6px;padding:8px 8px 6px}
-.ftabs button{border:0;background:none;color:#bcd9ee;font-size:14px;font-weight:600;padding:9px 18px;border-radius:20px;cursor:pointer;transition:.3s}
+.ftabs button{border:0;background:none;color:#bcd9ee;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;cursor:pointer;transition:.3s}
 .ftabs button.on{background:rgba(255,255,255,.14);color:#fff}
 .fform{display:none}
 .fform.on{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto}
 #trackForm.on{grid-template-columns:1fr auto}
-.fld{display:flex;flex-direction:column;gap:4px;min-width:0;padding:14px 20px;border-right:1px solid rgba(255,255,255,.14);transition:background .3s}
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0;padding:14px 20px;border-right:1px solid rgba(255,255,255,.12);transition:background .3s}
 .fform>.fld:nth-last-child(2){border-right:0}
 .fld:focus-within{background:rgba(255,255,255,.07)}
-.fld span{font-size:12px;color:#9fc7e4}
-.fld b,.fld select,.fld input{width:100%;padding:0;border:0;outline:0;background:none;color:#fff;color-scheme:dark;font-size:17px;font-weight:600}
+.fld span{font-size:12px;color:#9fc7e4;font-weight:500}
+.fld b,.fld select,.fld input{width:100%;padding:0;border:0;outline:0;background:none;color:#fff;color-scheme:dark;font-size:17px;font-weight:500}
 .fld input::placeholder{color:rgba(255,255,255,.5)}
 .fld select{appearance:none;-webkit-appearance:none;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239fc7e4' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 2px center}
-.go{display:flex;align-items:center;gap:12px;margin:6px;padding:0 30px;border:0;border-radius:18px;background:var(--blue-bright);color:#fff;font-size:15px;font-weight:700;cursor:pointer;transition:background .3s}
+.go{display:flex;align-items:center;gap:12px;margin:6px;padding:0 30px;border:0;border-radius:20px;background:var(--blue-bright);color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:background .3s}
 .go:hover{background:var(--blue-bright-hover)}
 .finder p{padding:0 22px;font-size:13px;color:var(--blue-pale)}
 .finder p:not(:empty){padding:10px 22px 12px}
 
 /* ---------- sections that slide over the hero ---------- */
-.sheet{position:relative;z-index:2;margin-top:-34px;border-radius:34px 34px 0 0;padding:clamp(70px,10vw,130px) 5%}
+.sheet{position:relative;z-index:2;margin-top:-34px;border-radius:34px 34px 0 0;padding:clamp(70px,10vw,130px) 5%;box-shadow:0 -24px 80px rgba(3,25,49,.22),inset 0 1px 0 rgba(255,255,255,.12)}
 .wrap{max-width:1180px;margin:0 auto}
-.t{font-size:clamp(32px,4.6vw,58px);line-height:1.05;letter-spacing:-.025em;font-weight:800}
-.lead{max-width:46ch;line-height:1.65;font-size:17px;opacity:.75;margin-top:16px}
+.t{font-family:var(--display);font-size:clamp(34px,4.8vw,62px);line-height:1.03;letter-spacing:-.04em;font-weight:600}
+.lead{max-width:46ch;line-height:1.65;font-size:17px;opacity:.72;margin-top:16px}
 html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease) var(--d,0s),transform .8s var(--ease) var(--d,0s)}
 html.js .rv.in{opacity:1;transform:none}
 
 /* flight board */
 .board{background:var(--navy-dark);color:#fff}
 .bhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.clock{font-size:clamp(30px,4vw,48px);font-weight:700;color:var(--blue-light);font-variant-numeric:tabular-nums;text-align:right}
-.clock small{display:block;font-size:13px;font-weight:500;color:#cfe6f7;opacity:.7}
-.tabs{display:inline-flex;padding:5px;border-radius:40px;background:rgba(255,255,255,.08);margin:36px 0 18px}
-.tabs button{border:0;background:none;color:#cfe6f7;font-size:14px;font-weight:600;padding:10px 24px;border-radius:30px;cursor:pointer;transition:.3s}
-.tabs button.on{background:var(--blue-bright);color:#fff}
-.row{display:grid;grid-template-columns:100px 1fr 150px;align-items:center;gap:16px;padding:20px 22px;border-bottom:1px solid rgba(255,255,255,.1);border-radius:14px;font-variant-numeric:tabular-nums;animation:rowin .6s var(--ease) both;animation-delay:calc(var(--i)*60ms);transition:background .3s}
-.row:hover{background:rgba(255,255,255,.06)}
-.row.hit{background:rgba(91,193,255,.22)}
+.clock{font-family:var(--display);font-size:clamp(30px,4vw,48px);font-weight:500;letter-spacing:-.02em;color:var(--gold);font-variant-numeric:tabular-nums;text-align:right}
+.clock small{display:block;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;letter-spacing:0;color:#cfe6f7;opacity:.7}
+.tabs{display:inline-flex;padding:5px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);margin:36px 0 18px}
+.tabs button{border:0;background:none;color:#cfe6f7;font-size:14px;font-weight:600;padding:10px 24px;border-radius:999px;cursor:pointer;transition:.3s}
+.tabs button.on{background:#fff;color:var(--navy-dark)}
+.row{display:grid;grid-template-columns:110px 1fr 150px;align-items:center;gap:16px;padding:22px 10px;border-bottom:1px solid rgba(255,255,255,.09);font-variant-numeric:tabular-nums;animation:rowin .6s var(--ease) both;animation-delay:calc(var(--i)*60ms);transition:background .3s}
+.row:hover{background:linear-gradient(90deg,rgba(255,255,255,.06),transparent)}
+.row.hit{background:rgba(91,193,255,.18)}
 .row.flash{animation:flash 1.4s}
-.row b{font-size:24px;font-weight:700}
-.city{font-size:19px;font-weight:600}.city small{display:block;font-size:13px;font-weight:400;opacity:.6;margin-top:3px}
-.st{justify-self:start;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;background:rgba(94,230,168,.14);color:#6ff0b4}
-.st.boarding{background:rgba(91,193,255,.16);color:var(--blue-light)}
-.st.delayed{background:rgba(255,184,77,.16);color:#ffc266}
-.st.landed{background:rgba(255,255,255,.1);color:#cfe0ee}
+.row b{font-family:var(--display);font-size:26px;font-weight:500;letter-spacing:-.02em}
+.city{font-size:19px;font-weight:500}.city small{display:block;font-size:13px;font-weight:400;opacity:.6;margin-top:3px}
+.st{justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(94,230,168,.12);color:#6ff0b4}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st.boarding{background:rgba(91,193,255,.14);color:var(--blue-light)}
+.st.delayed{background:rgba(255,184,77,.14);color:#ffc266}
+.st.landed{background:rgba(255,255,255,.09);color:#cfe0ee}
 @keyframes rowin{from{opacity:0;transform:translateY(16px)}}
 @keyframes flash{30%{background:rgba(91,193,255,.3)}}
 
@@ -136,55 +165,61 @@ html.js .rv.in{opacity:1;transform:none}
 .pin{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:40px;padding-top:34px;overflow:hidden}
 .dhead{padding:0 5%}
 .tr{display:flex;gap:22px;width:max-content;padding:0 5%;will-change:transform}
-.dc{flex:none;position:relative;width:clamp(270px,30vw,390px);height:min(52vh,430px);border-radius:28px;padding:28px;color:#fff;background:linear-gradient(155deg,var(--a),var(--b));display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-.dc::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px)}
-.code{font-size:clamp(76px,9vw,128px);font-weight:800;letter-spacing:-.05em;line-height:.85}
-.dc h3{font-size:24px}.dc p{font-size:14px;opacity:.8;margin-top:4px}
-.dm{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.dm span{font-size:13px;font-weight:600;padding:8px 14px;border-radius:20px;background:rgba(255,255,255,.18);white-space:nowrap}
-.bar{height:3px;margin:0 5%;background:rgba(11,37,69,.12);border-radius:2px;overflow:hidden}
+.dc{flex:none;position:relative;width:clamp(270px,30vw,390px);height:min(52vh,430px);border-radius:28px;padding:28px;color:#fff;background:linear-gradient(155deg,var(--a),var(--b));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 30px 60px rgba(11,37,69,.16);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.dc::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 0% 0%,rgba(255,255,255,.22),transparent 55%),var(--grain)}
+.code{font-family:var(--display);font-size:clamp(76px,9vw,128px);font-weight:600;letter-spacing:-.06em;line-height:.85}
+.dc h3{font-family:var(--display);font-size:25px;font-weight:600;letter-spacing:-.02em}.dc p{font-size:14px;opacity:.8;margin-top:4px}
+.dm{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.code{position:relative;z-index:1}
+.dm span{font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.18);white-space:nowrap}
+.bar{height:2px;margin:0 5%;background:rgba(11,37,69,.12);border-radius:2px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--blue-bright);transform-origin:left;transform:scaleX(0)}
 
 /* services */
 .svc{background:#f7fafc;color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:48px}
-.tile{grid-column:span 2;position:relative;overflow:hidden;min-height:240px;padding:30px;background:#fff;border:1px solid #dbe7f1;border-radius:24px;display:flex;flex-direction:column;justify-content:flex-end}
+.tile{grid-column:span 2;position:relative;overflow:hidden;min-height:250px;padding:32px;background:#fff;border:1px solid #dbe7f1;border-radius:26px;box-shadow:0 1px 2px rgba(11,37,69,.04);display:flex;flex-direction:column;justify-content:flex-end}
 .tile.wide{grid-column:span 4}.tile.half{grid-column:span 3}
-.tile.dark{background:var(--navy-dark);color:#fff;border-color:transparent}
-.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(20,155,234,.18),transparent 60%);opacity:0;transition:opacity .4s}
+.tile.dark{background:var(--navy-dark);color:#fff;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(20,155,234,.16),transparent 60%);opacity:0;transition:opacity .4s}
 .tile:hover::before{opacity:1}
-.tile>i{position:absolute;top:28px;left:30px;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:20px;color:var(--blue-bright);background:#e6f3fd}
-.tile.dark>i{background:rgba(255,255,255,.1);color:var(--blue-light)}
-.tile h3{position:relative;font-size:22px;letter-spacing:-.01em;margin-bottom:8px}
-.tile p{position:relative;font-size:15px;line-height:1.55;opacity:.72;max-width:38ch}
+.tile>i{position:absolute;top:30px;left:32px;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:20px;color:var(--blue-bright);background:#e6f3fd}
+.tile.dark>i{background:rgba(255,255,255,.08);color:var(--gold)}
+.tile h3{position:relative;font-family:var(--display);font-size:24px;font-weight:600;letter-spacing:-.025em;margin-bottom:8px}
+.tile p{position:relative;font-size:15px;line-height:1.6;opacity:.72;max-width:38ch}
 
 /* terminal guide */
 .term{background:#0a3560;color:#fff}
 .panels{display:flex;gap:14px;margin-top:44px;height:420px}
-.pn{flex:1;min-width:0;position:relative;overflow:hidden;border-radius:26px;padding:30px;background:linear-gradient(160deg,var(--a),var(--b));display:flex;flex-direction:column;justify-content:space-between;transition:flex .7s var(--ease);outline-offset:-3px}
+.pn{flex:1;min-width:0;position:relative;overflow:hidden;border-radius:28px;padding:30px;background:linear-gradient(160deg,var(--a),var(--b));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);display:flex;flex-direction:column;justify-content:space-between;transition:flex .7s var(--ease);outline-offset:-3px}
+.pn::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 70% at 0% 0%,rgba(255,255,255,.2),transparent 55%)}
 .pn:hover,.pn:focus,.panels:not(:hover):not(:focus-within) .pn:first-child{flex:2.6}
-.pn h3{font-size:clamp(70px,9vw,120px);font-weight:800;letter-spacing:-.05em;line-height:.85}
-.more{opacity:0;transform:translateY(14px);transition:opacity .5s .1s,transform .5s .1s var(--ease);max-width:44ch}
-.more strong{display:block;font-size:20px;margin-bottom:6px}.more p{font-size:15px;line-height:1.55;opacity:.85}
+.pn h3{position:relative;font-family:var(--display);font-size:clamp(70px,9vw,120px);font-weight:600;letter-spacing:-.06em;line-height:.85}
+.more{position:relative;opacity:0;transform:translateY(14px);transition:opacity .5s .1s,transform .5s .1s var(--ease);max-width:44ch}
+.more strong{display:block;font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:-.015em;margin-bottom:6px}.more p{font-size:15px;line-height:1.55;opacity:.85}
 .pn:hover .more,.pn:focus .more,.panels:not(:hover):not(:focus-within) .pn:first-child .more{opacity:1;transform:none}
 
 /* about + footer */
-.foot{background:#031931;color:#fff;padding-bottom:40px}
-.about{font-size:clamp(24px,3.4vw,42px);line-height:1.25;letter-spacing:-.02em;font-weight:600;max-width:24em}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:80px;padding-top:40px;border-top:1px solid rgba(255,255,255,.14)}
-.cols h4{font-size:15px;margin-bottom:14px;color:var(--blue-pale)}
+.foot{background:#031931;color:#fff;padding-bottom:0;overflow:hidden}
+.about{font-family:var(--display);font-size:clamp(26px,3.6vw,46px);line-height:1.18;letter-spacing:-.03em;font-weight:500;max-width:24em}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:80px;padding-top:40px;border-top:1px solid rgba(232,214,166,.28)}
+.cols h4{font-size:15px;font-weight:600;margin-bottom:14px;color:var(--gold)}
 .cols a,.cols span{display:block;color:#cfe0ee;text-decoration:none;font-size:15px;line-height:1.5;margin-bottom:8px;transition:color .3s}
 .cols a:hover{color:#fff}
 .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;font-size:13px;color:#8fb0cc}
 .legal a{color:inherit}
+.wm{position:relative;margin:36px 0 0;font-family:var(--display);font-size:clamp(84px,23vw,340px);font-weight:600;letter-spacing:-.065em;line-height:.8;height:.74em;overflow:hidden;white-space:nowrap;user-select:none;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 88%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 
 @media(max-width:1100px){.nav-links{gap:10px}.nav-right{gap:10px}.nav-right .search,.nav-right .language{display:none}}
 @media(max-width:850px){
   nav{height:calc(70px + env(safe-area-inset-top,0px))}
   .nav-links,.nav-right{display:none}.menu-btn{display:block}
+  .globe-copy{left:6%;right:6%;width:auto;bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+  .gstage h2{font-size:clamp(28px,8vw,42px)}
+  .globe-bar{left:6%;right:6%;width:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px))}
   .hero-content{padding-top:calc(110px + env(safe-area-inset-top,0px))}
   .fform.on{grid-template-columns:1fr 1fr}#trackForm.on{grid-template-columns:1fr}
-  .fld{border-right:0;border-bottom:1px solid rgba(255,255,255,.14)}
+  .fld{border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}
   .go{grid-column:1/-1;justify-content:center;min-height:56px}
   .pin{position:static;height:auto;padding:70px 0 60px;gap:28px}
   .tr{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
@@ -194,15 +229,15 @@ html.js .rv.in{opacity:1;transform:none}
   .more{opacity:1;transform:none;margin-top:18px}
   .cols{grid-template-columns:1fr}
 }
-@media(max-width:700px){.row{grid-template-columns:64px 1fr auto;gap:10px;padding:16px 10px}.row b{font-size:19px}}
+@media(max-width:700px){.row{grid-template-columns:64px 1fr auto;gap:10px;padding:16px 6px}.row b{font-size:20px}}
 @media(max-width:500px){
-  .logo{font-size:14px}.logo i{font-size:23px}
+  .logo{font-size:14px}.logo i{font-size:22px}
   .hero-content{padding-top:calc(96px + env(safe-area-inset-top,0px))}
-  .hero h1{font-size:12vw}.hero-description{font-size:15px;line-height:1.6}
+  .hero h1{font-size:12.5vw}.hero-description{font-size:15px;line-height:1.6}
   .fform.on{grid-template-columns:1fr}
   .hero-buttons{flex-direction:column;align-items:flex-start}
 }
-@media(max-width:480px){.cloud-caption{font-size:11px;letter-spacing:1.5px;bottom:max(28px,env(safe-area-inset-bottom,0px) + 18px)}}
+@media(max-width:480px){.cloud-caption{font-size:11px;letter-spacing:.16em;bottom:max(28px,env(safe-area-inset-bottom,0px) + 18px)}}
 @media(prefers-reduced-motion:reduce){
   html,body{scroll-behavior:auto}
   html.js .hero-content>:not(h1),html.js .finder,html.js .chip,html.js .ln>span,html.js .rv{opacity:1;transform:none;transition:none}
@@ -218,9 +253,23 @@ html.js .rv.in{opacity:1;transform:none}
     <canvas id="cloudCanvas"></canvas>
     <div class="hero-text"><div class="hero-line" id="heroLineA"></div><div class="hero-line" id="heroLineB"></div></div>
     <div class="cloud-caption">Scroll to land</div>
-    <button class="skip" id="skip" type="button">Skip intro</button>
   </div>
 </div>
+
+<section class="globe-scroll" id="globeScroll" aria-label="Skyline route network">
+  <div class="globe-sticky grain">
+    <canvas id="globeCanvas" aria-hidden="true"></canvas>
+    <div class="glabels" id="globeLabels" aria-hidden="true"></div>
+    <div class="globe-copy">
+      <div class="gstage"><h2>The world, within a short walk.</h2><p>Skyline connects 62 cities, with routes that fan out in every direction.</p></div>
+      <div class="gstage"><h2>Six nonstop routes lead the way.</h2><p>Dubai, London, New York, Singapore, Tokyo and Cape Town, direct from Skyline.</p></div>
+      <div class="gstage"><h2>Your trip starts here.</h2><p>Track a flight, find your gate and get moving.</p></div>
+    </div>
+    <div class="globe-bar"><i id="globeBar"></i></div>
+  </div>
+</section>
+
+<button class="skip" id="skip" type="button">Skip intro</button>
 
 <nav id="nav" class="away">
   <div class="logo"><i class="fa-solid fa-plane"></i><span>Skyline International Airport</span></div>
@@ -250,7 +299,7 @@ html.js .rv.in{opacity:1;transform:none}
   <a href="flights.html#flight-status" class="check-in">Flight status</a>
 </div>
 
-<section class="hero" id="hero">
+<section class="hero grain" id="hero">
   <div class="haze"></div>
   <svg class="path" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <path id="route" class="trail" d="M-40,660 C380,720 640,420 960,320 S1380,150 1500,80"/>
@@ -285,7 +334,7 @@ html.js .rv.in{opacity:1;transform:none}
   </div>
 </section>
 
-<section class="sheet board" id="flights">
+<section class="sheet board grain" id="flights">
   <div class="wrap">
     <div class="bhead">
       <div class="rv"><h2 class="t">Flights today</h2><p class="lead">Live times for every departure and arrival at Skyline.</p></div>
@@ -329,7 +378,7 @@ html.js .rv.in{opacity:1;transform:none}
   </div>
 </section>
 
-<section class="sheet term" id="terminal">
+<section class="sheet term grain" id="terminal">
   <div class="wrap">
     <h2 class="t rv">Find your terminal</h2>
     <p class="lead rv" style="--d:.1s">Hover or tab through a terminal to see where it takes you.</p>
@@ -341,7 +390,7 @@ html.js .rv.in{opacity:1;transform:none}
   </div>
 </section>
 
-<section class="sheet foot" id="about">
+<section class="sheet foot grain" id="about">
   <div class="wrap">
     <p class="about rv">Skyline opened in 1998 with one runway and a simple rule: keep the walk from curb to gate short. Today it connects 62 cities, and every terminal we build still follows that rule.</p>
     <div class="cols" id="contact">
@@ -350,14 +399,18 @@ html.js .rv.in{opacity:1;transform:none}
       <div><h4>Contact</h4><a href="tel:+15550100100">+1 555 010 0100</a><a href="mailto:hello@skylineairport.example">hello@skylineairport.example</a><span>Skyline International Airport, Airport Road</span></div>
     </div>
     <div class="legal"><span>© 2026 Skyline International Airport</span><a href="index.html">Back to top</a></div>
+    <div class="wm" aria-hidden="true">Skyline</div>
   </div>
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<!-- cloud intro -->
 <script>
 (() => {
   const canvas = document.getElementById('cloudCanvas');
   const wrapper = document.getElementById('cloudScroll');
+  const globeWrap = document.getElementById('globeScroll');
   const sticky = wrapper.querySelector('.cloud-sticky');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 
@@ -398,9 +451,10 @@ html.js .rv.in{opacity:1;transform:none}
   }
   const cloudMaterial = new THREE.SpriteMaterial({ map: makeCloudTexture(), transparent: true, depthWrite: false });
 
-  const TUNNEL_LENGTH = 6000;
-  const SCROLL_MULTIPLIER = 28;
-  const cloudCount = 950;
+  // Shorter flight: the cloud scroll is now SCROLL_MULTIPLIER screens tall (it used to be 28).
+  const TUNNEL_LENGTH = 3600;
+  const SCROLL_MULTIPLIER = 9;
+  const cloudCount = 620;
   const clouds = [];
 
   for (let i = 0; i < cloudCount; i++) {
@@ -415,14 +469,12 @@ html.js .rv.in{opacity:1;transform:none}
     clouds.push(sprite);
   }
 
-  let progress = 0, ticking = false;
+  let progress = 0, ticking = false, cloudsOn = true;
 
   const heroLines = [
     "You're above the weather now",
     'Somewhere below, the city wakes up',
-    'Nothing up here but sky and quiet',
     'The runway comes into view',
-    'Wheels down in three, two, one',
     "Skyline Airport. You've arrived."
   ];
   const heroA = document.getElementById('heroLineA');
@@ -457,8 +509,8 @@ html.js .rv.in{opacity:1;transform:none}
     const rect = wrapper.getBoundingClientRect();
     const total = rect.height - window.innerHeight;
     progress = total > 0 ? Math.min(Math.max(-rect.top / total, 0), 1) : 0;
-    const fadeStart = 0.9;
-    sticky.style.opacity = progress < fadeStart ? 1 : 1 - (progress - fadeStart) / (1 - fadeStart);
+    // once the globe sheet has fully covered the clouds there is no point drawing them
+    cloudsOn = globeWrap.getBoundingClientRect().top > 0;
     updateHeroText(progress);
   }
 
@@ -478,6 +530,7 @@ html.js .rv.in{opacity:1;transform:none}
   const clock = new THREE.Clock();
   function animate() {
     requestAnimationFrame(animate);
+    if (!cloudsOn) return;
     const t = clock.getElapsedTime();
     camera.position.z = -progress * TUNNEL_LENGTH;
     clouds.forEach(c => { c.position.y = c.userData.baseY + Math.sin(t * c.userData.driftSpeed + c.position.z) * 2; });
@@ -490,6 +543,393 @@ html.js .rv.in{opacity:1;transform:none}
   animate();
 })();
 </script>
+
+<!-- globe -->
+<script>
+(() => {
+  const wrap = document.getElementById('globeScroll');
+  const sticky = wrap.querySelector('.globe-sticky');
+  const canvas = document.getElementById('globeCanvas');
+  const labelsEl = document.getElementById('globeLabels');
+  const barEl = document.getElementById('globeBar');
+  const stages = [...wrap.querySelectorAll('.gstage')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const D2R = Math.PI / 180;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const sstep = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+  // ---- hand-drawn continent outlines, flat [lon, lat, lon, lat, ...] (Eurasia runs past 180 and is wrapped) ----
+  const LAND=[[-168,65.6,-166,68.5,-162,70.3,-156.5,71.3,-152,70.8,-146,70.2,-141,69.7,-135,69.2,-129,70.2,-125,69.4,-120,69.4,-115,67.9,-110,67.9,-105,68.3,-100,67.8,-96,68.2,-95,70,-94.5,71.8,-91,71.2,-90,69,-86,68.2,-84,69.5,-82,69,-81.5,67.5,-82.5,66,-86,66.2,-87.5,64.5,-90.5,63.5,-93,61.5,-94.5,59,-92.5,57.2,-89,56.8,-87,55.6,-85,55.2,-82.5,55,-82,53,-80.5,51.5,-79.3,51.4,-78.8,52.8,-79,54.5,-77,56,-76.8,58,-78,59.5,-77.7,61,-78,62.3,-75,62.2,-73,62,-70,61,-69.5,59.5,-67.5,58.4,-65.5,60.2,-64.5,60.3,-62,58,-61,55.5,-58,54,-56,52.5,-57,51.5,-60,50.3,-65,50,-68,49,-65,48.7,-64.3,48.2,-65,47.2,-64.5,46.3,-61.5,45.8,-61,45.3,-63.5,44.6,-66,43.7,-66.5,44.8,-68.5,44.2,-70.3,43.6,-70.7,42.6,-70,41.8,-71.5,41.4,-73.9,40.6,-74,39.5,-75.5,38.3,-76,37,-75.7,35.5,-77,34.6,-78.5,33.8,-80.3,32.4,-81.3,30.5,-80.5,28,-80,26.5,-80.4,25.2,-81.2,25.3,-82.2,26.8,-82.8,28.5,-83.5,29.8,-85,29.6,-87.5,30.3,-89.2,30.3,-89.4,29,-90.6,29.2,-92,29.6,-93.8,29.7,-95,29.1,-96.8,28.2,-97.4,26.5,-97.7,24.5,-97.8,22.5,-97.3,20.5,-96.2,19.2,-95,18.6,-93.5,18.4,-91.5,18.5,-90.6,19.8,-90.4,21,-88.5,21.5,-87,21.5,-87.4,19.5,-88,18.3,-88.4,16.3,-86,15.9,-84,15.7,-83.3,15,-83.4,12.5,-83.7,11,-82.8,9.8,-81,9,-79.5,9.6,-77.9,9.3,-77.3,8.7,-78.3,8.1,-80,7.3,-81.8,8.2,-83.7,8.6,-85.7,10,-87.5,13,-91.5,14,-94.5,16.2,-96.5,15.7,-99,16.7,-101.5,17.8,-105.5,20,-105.6,22.5,-107.5,24.5,-109.2,26.3,-110.6,27.8,-112.3,29.5,-113.5,31.3,-114.8,31.8,-114.2,29.5,-112.8,27.5,-111.2,25.5,-109.5,23.2,-112,24.5,-114.2,27.5,-115.8,29.8,-116.8,32.2,-118.5,34,-120.6,34.6,-122.5,37.5,-124,40.4,-124.3,43,-124,46.2,-124.7,48.4,-127.5,50.8,-130,54.5,-133,57,-136.5,58.5,-139.5,59.8,-144,60,-148,60.7,-151,59.2,-153,58,-157.5,56.5,-163,55,-164.8,54.5,-160,58.5,-158,58.7,-162,59.9,-165,60.7,-165,62.5,-161,63.5,-164,64.5],[-77.3,8.7,-75.5,10.8,-72,12.2,-68,10.7,-64,10.6,-61.5,10.7,-60,8.5,-57,6,-53.5,5.5,-51.5,4.2,-50,1.8,-50,0,-48,-1,-44.5,-2.5,-41,-2.9,-38,-4,-35.2,-5.5,-34.8,-8,-37,-11.5,-39,-14,-39.2,-17.8,-40.8,-21.5,-42,-23,-44.5,-23.3,-48.5,-26,-48.8,-28.5,-50,-30.5,-52.5,-33.5,-54.5,-34.8,-56,-34.9,-58.2,-34.2,-57,-36,-57.5,-38,-62,-39,-62.3,-40.8,-65,-41,-64.5,-42.5,-65.5,-45,-67.5,-46.5,-66,-47.8,-69,-51,-68.5,-52.5,-71,-54,-74,-52,-75.5,-48.5,-74,-44,-73.7,-40,-73.4,-37,-72,-33.5,-71.5,-30,-70.5,-24,-70.2,-19,-71.5,-17.5,-75,-15.5,-76.2,-13.5,-78.5,-10,-79.9,-7,-81.2,-5.5,-80.2,-3.5,-80.9,-1,-80,0.5,-79,1.5,-78.5,2.8,-77.5,4,-77.3,6.5],[-9.5,38.7,-8.8,41.5,-9.3,43,-7.5,43.8,-4,43.5,-1.8,43.4,-1.2,46,-2.2,47.3,-4.7,48.4,-3,48.8,-1.5,48.7,-1.3,49.7,0.2,49.4,1.6,50.9,3.2,51.4,4.2,52.2,4.8,53,6.5,53.5,8.5,53.6,8.6,55,8.1,56.8,10.6,57.7,10.4,56.2,9.9,55,9.8,54.8,11,54,14,54,16,54.5,18.7,54.7,19.8,54.4,21,55.2,21,56.8,21.1,57.6,22.5,57.8,24,57.2,24.4,58.3,23.5,59.2,26,59.5,28,59.5,30.3,59.9,28,60.5,26,60.4,23,59.9,22,60.4,21.3,61.5,21.5,63,23,64.2,24.5,65,25.4,65.6,24,65.8,22.3,65.7,21.4,64.7,20.3,63.5,18.5,62.5,17.3,61,17.2,60.5,18.9,59.6,18.7,59.3,17.7,58.6,16.6,57.2,16.4,56.2,14.5,56,13,55.5,12.7,56.5,11.9,57.7,11.3,58.9,10.6,59.8,10.2,59.1,9,58.6,7.2,58,5.5,58.8,5,60.5,5.2,62,7,62.9,9.5,63.9,11.5,64.8,13,66,14.5,67.8,16.5,68.8,19,69.8,21,70.3,24,71,26,71.1,28.5,71.1,31,70.3,33,69.4,36,69.2,40.5,67.9,41,66.9,39.5,66.1,37.5,66.3,34.5,66.7,33.5,66.6,34.5,65,35.5,64.2,37.5,63.9,38.5,64.8,40.5,64.6,43,66.2,44,66.5,44,68.2,43,68.6,46,68,49,68.1,53,68.4,58,68.9,61,69.9,65,69.3,68.5,68.8,69,72.5,72.5,72.8,73,71.5,75,72.5,80,73.5,86,74.5,87,75.3,95,76.2,100,77.4,104.5,77.7,108,76.7,112,76,113.5,73.7,118,73.5,123,73.3,128.5,73.2,129,71.5,127,70.8,131,70.8,135,71.5,140,72.7,146,72.3,150.5,71.5,153,70.8,160,69.6,165,69.5,170,70,176,69.7,180,69.3,185,68.8,190,66.1,188,65.5,186,64.6,182,64.5,180,65,179,64.5,177.5,62.5,174,61.8,170,60,166,60,163.5,59.8,163,58.5,162,56,160,54,158,52.5,156.7,51,155.5,53,155.8,56,156.5,57.5,160,61,157,61.8,153,59.3,148,59.3,143,59.3,140,57.5,137.5,54.5,140.5,53,141,52,140.5,50,140,48,138,46,135.5,43.8,133,42.8,131,42.3,130,42.3,129.7,41,128,40,127.5,39.5,129.4,37.2,129.4,35.6,128.5,35,126.5,34.5,126.3,36,126.7,37.5,125.2,37.7,125.2,39.5,124.4,39.8,122.5,39.5,121.5,38.8,122,40.2,121,40.8,119.5,39.8,118,39.2,117.7,38.5,118.8,37.5,119,37.2,120.5,37.8,122.5,37.4,121,36.8,120.5,36.1,119.3,35.1,120.5,33,121.8,31.5,121.9,30.8,122,29.8,121.5,28.2,120.5,27,119.5,25.5,118,24.4,116,22.9,114.2,22.3,113.5,22.2,111.5,21.5,110.5,21.2,109.7,21.4,108,21.5,106.8,20.7,105.9,19.2,106.5,17.5,108.2,16,109.2,13.5,109.3,11.5,107.2,10.4,106.5,9.5,105.2,8.6,104.8,10,103.5,10.5,103,11.2,102.3,12.2,101,12.6,100.5,13.5,99.9,12.5,99.2,10,99.9,8.5,100.3,7,101.3,6.8,102.5,6,103.4,4.5,103.5,2.7,104.2,1.4,103.5,1.3,101.3,2.8,100.4,4.5,100.1,6.4,99.5,7.5,98.3,8.2,98.4,9.8,98.7,11,98.6,13.5,97.7,16.5,96,16.5,94.5,16,94.3,18,93,19.8,92.3,21,91.8,22.5,90.5,22.5,89,21.8,87.2,21.5,86.8,20.4,85,19.2,82.5,16.8,80.3,15.3,80.2,13,79.8,10.3,78.2,8.9,77.5,8.1,76.3,9.8,75,12.5,73.8,15.5,72.8,19,72.7,21.2,72.2,21.1,70.8,20.7,69,22.3,70.2,22.9,68.6,23.2,67.5,23.8,66.7,25.2,64.5,25.2,61.7,25.1,58,25.6,57,26.8,56.3,27.1,54.5,26.6,52.5,27.5,51,28.5,50.2,30,49,30.2,48.6,29.8,48,29.4,49.5,27,50.3,26.2,51.2,26,51.6,25.3,51.5,24.6,53,24.2,54.4,24.5,55.3,25.4,56.1,26.1,56.4,24.8,58.3,23.7,59.8,22.5,58.6,20.5,57.7,18.9,56,17.9,53,16.6,52,16,50,15.2,48,14,45,12.8,43.5,12.7,42.7,14.5,42.5,16.5,41,19,39.2,21.5,37.5,24.5,36.5,26,35,28,34.9,29.5,34.4,31.3,35,33,35.8,34.6,35.9,35.8,36,36.5,36.2,36.7,35.5,36.5,34.6,36.7,33.5,36.2,32.3,36.1,31,36.8,30.7,36.9,29.5,36.3,28.2,36.7,27.4,37,27.2,37.9,26.4,38.3,26.3,39.5,26.2,40.2,24.5,40.9,23.3,40.2,22.7,40.5,22.9,39.3,24,38.3,24,37.7,23,37.9,23.2,36.5,22.4,36.5,21.7,36.8,21.2,38,20.2,39.5,19.4,40.4,19.5,41.8,18.5,42.5,17.2,43.2,15.5,44,14.5,44.8,13.6,45.1,12.4,45.3,12.4,44.4,13.6,43.6,14.8,42,16,41.9,17.5,40.9,18.5,40.2,17.2,40.4,16.5,39.5,17.1,39,16.6,38.4,16,37.9,16.1,38.7,15.7,40,14.3,40.6,13.3,41.3,12.3,41.7,11.2,42.4,10.5,43,10.2,43.8,9,44.4,8,43.9,7.4,43.7,6.2,43.1,4.9,43.4,3.2,43.2,3.2,42,1,41.1,0.3,40.2,-0.3,39.4,-0.1,38.7,-0.7,37.6,-1.7,36.8,-3,36.7,-4.5,36.7,-5.3,36.1,-6.3,36.6,-7.4,37.2,-8.9,37,-8.9,38],[-5.9,35.8,-2,35.2,0,35.8,3,36.8,7,37,10,37.3,10.5,36,11,35,10,34,11,33.2,13,32.9,15.2,32.4,19,30.3,20.5,32.4,22,32.9,25,31.7,29,30.9,32.3,31.3,34.2,31.3,34.9,29.5,34.3,27.8,33.5,28,32.6,29.9,33.8,27,34.5,25.5,35.7,23.5,37.2,21,37.5,18.5,38.5,16,39.7,15.2,41.5,13.5,43.3,11.5,44.5,10.4,47,11.2,51.3,11.8,51,10.4,49.9,8,48,5,46,2.2,44,0.5,42,-1,40.2,-2.8,39.2,-5,39,-7,39.5,-9.5,40.5,-10.5,40.5,-14.5,40.7,-15.8,37,-17.5,35.2,-20,35.5,-23.5,33,-25.5,32.9,-26.8,32.5,-28.8,30.5,-31,28,-33,25.5,-34,22,-34.2,20,-34.8,18.4,-34.2,18.2,-32.5,17.2,-30,15.3,-27,14.5,-22.5,12,-17.5,11.8,-15.5,13.5,-12,13.2,-9,12.2,-6,12,-5,9.5,-1,9.2,1,9.8,3.5,8.5,4.5,6,4.3,4.5,6.2,2,6.3,-1,5,-4,5.2,-7.5,4.4,-8.5,4.7,-11.4,6.8,-13.2,8.5,-14.5,10.5,-16.7,12.3,-17.5,14.7,-16.5,16.5,-16.2,19.5,-17,21,-16,23.7,-14.5,26,-12.9,27.9,-10,29.5,-9.6,30.5,-9.8,32,-8.5,33.5,-6.8,34.2],[113.5,-22,114,-26,115,-30,115,-33.5,118,-35,122,-34,124,-33.6,129,-31.6,131.3,-31.5,134,-32.7,135.5,-34.8,138,-35.5,139.5,-36.8,140.5,-38,143.5,-38.8,146.3,-39.1,148,-37.8,150,-37.2,150.2,-35.5,151.3,-33.5,153,-31,153.6,-28.5,153.1,-26,152.5,-25,150.8,-22.5,149,-20.5,146.3,-18.8,146,-17,145.4,-15,143.8,-14,142.7,-10.8,141.6,-12.5,141.5,-15,140.5,-17.5,139,-16.5,137,-15.8,135.5,-15,136.5,-12,135,-12.2,132.5,-11.5,131,-12.2,130,-13.5,129.5,-15,128,-14.8,126.8,-14,125,-15.5,123.5,-17,122.2,-18.2,121,-19.6,118.5,-20.4,116.5,-20.7,114,-21.8],[-180,-90,-180,-78,-165,-78,-155,-77,-145,-75.5,-130,-74.5,-115,-74,-102,-73.5,-90,-73.5,-80,-73,-72,-71.5,-68,-69,-66,-66.5,-62,-65,-58,-63.5,-60,-65,-61,-70,-58,-75,-50,-78,-45,-78,-35,-77,-28,-74,-20,-72,-10,-71,0,-70,10,-70,20,-70,30,-69.5,40,-68,50,-66.5,60,-67.5,70,-69,80,-67,90,-66,100,-66.5,110,-66,120,-66.5,130,-66,140,-66.5,150,-68.8,160,-70.5,167,-72,165,-75.5,167,-77.8,175,-78.5,180,-78.2,180,-90],[-73,78,-66,80.5,-60,82,-40,83.5,-25,83,-18,81.5,-20,78,-18,75,-22,72,-22,70.2,-26,68.5,-32,68,-38,65.6,-42,62.5,-44,60.2,-48,60.5,-51,63,-53,66,-54,69.5,-56,72,-60,75.5,-68,76.5],[-24,65.5,-22,66.4,-16,66.5,-13.5,65,-18,63.4,-22.5,63.8],[-5.7,50,-3,50.6,1.4,51.2,1.7,52.7,0.3,52.9,-0.2,54,-1.5,55,-2,56,-1.8,57.6,-4,57.7,-3,58.6,-5,58.6,-6,57.5,-5.7,56.3,-5,55,-3,54.9,-3.3,53.4,-4.6,53.3,-4.2,52.8,-5.2,51.9,-3.2,51.4,-4.2,51.2],[-6,52.2,-6,54,-5.5,54.5,-8,55.3,-10,54,-10.3,52,-9.5,51.5,-8,51.8],[-89,72,-80,73.7,-72,71.5,-67.5,69.5,-62,66.5,-64,63,-69,62.5,-74,64,-77.5,65,-73.5,67,-75,68.5,-80,69.8,-84,70.5],[-118,71,-105,73,-101,70,-107,68.5,-117,69],[-125,72,-120,74.3,-115,73,-118,71.5],[-91,76.5,-80,76.2,-76,78.5,-62,82.2,-75,83,-90,81.5,-92,79],[-94,74.8,-80,74.5,-80,76,-92,76.3],[-59.3,47.7,-56,51.6,-53,49.5,-52.7,47.4,-55,46.9,-58,47.6],[-85,22,-82,23.1,-77.5,22,-74.2,20.2,-77.5,19.9,-81.5,22.2],[-74.4,19.8,-71.5,19.9,-68.4,18.6,-71.5,17.8,-74.4,18.3],[-78.3,18.4,-76.3,18.2,-77,17.8],[49.3,-12,50.5,-15.5,49.5,-17.5,48.5,-20.5,47.2,-24.8,45,-25.5,43.7,-23.5,44.3,-20,44,-17,46.5,-15.7,48,-14],[130.9,34,132.5,35.5,135.5,35.7,136.7,37.3,138.5,37.5,139.8,39.8,140,41,141.5,41.4,141.9,39.5,141,38,140.8,36.5,140.8,35.7,139.8,35,138.5,34.7,137,34.6,136,33.5,135.2,33.5,135,34.3,133,34.2],[129.8,33.4,131,33.9,131.9,33.2,131.3,31.5,130.3,31.2,129.7,32.5],[132.5,33.9,134.3,34.3,134.7,33.6,133,32.8],[140,41.5,140.3,43.2,141.5,45.4,145.4,43.3,143.3,42,141,42.5],[142,46.2,143.5,49.5,143,53.5,142,53.2,142.2,49],[120.2,22.9,121.5,25.2,122,24.5,120.9,21.9],[108.7,19.2,110.5,20.1,111,19.5,109.5,18.2],[79.8,9.7,81.8,7.5,81.2,6.2,80,6,79.8,7.8],[95.3,5.5,98,4,100.4,2.2,103.5,0.5,104.5,-1.5,106,-3,106,-5.9,104.5,-5.9,102,-4,100.5,-1.8,98.8,0.8,97,2.8,95.5,4.5],[105.2,-6.8,106.5,-6,108.5,-6.5,111,-6.5,114.5,-7.8,114.4,-8.7,110,-8.2,106.5,-7.5],[109,1.5,111,2,113.5,3.3,115,5,117,7,119,5.2,118,4.2,117.5,1,116,-1.5,116.5,-3,114,-4,111.5,-3.2,110,-2,109,-0.5],[119.4,-5.5,118.8,-3,119.9,0.5,124.8,1.6,121.5,-0.5,122.5,-4.5,121.5,-4.8],[131,-0.8,134,-0.8,135,-3.3,138,-1.7,141,-2.6,144.5,-3.8,146.5,-5.5,148,-8.2,150.4,-10.4,147,-10,144,-7.8,141,-9.1,138.5,-8.3,136,-4.5,134,-3.8,132.5,-4,131.5,-2.5],[120.3,18.5,122.2,18.4,122.3,16,124,13,123.5,12.8,120.7,13.8,119.9,16],[122,7,123.5,8.7,125.5,9.8,126.5,7.5,125.6,5.8,124,6.3],[144.7,-40.7,148.3,-40.9,148.2,-42.2,147,-43.5,145.5,-42.5],[172.7,-34.5,174.5,-36.3,175.5,-37,177,-37.8,178.5,-37.7,177.8,-39.2,176.5,-40.5,175,-41.6,174.8,-39.8,174.5,-38,173,-35.2],[172.7,-40.5,174.3,-41.7,173,-43.5,171,-44.5,170.5,-46,169,-46.6,166.5,-46,167.5,-44.2,170,-43,171.5,-41.7],[8.2,41,9.7,41,9.6,39.2,8.5,39],[12.4,38,15.6,38.2,15.1,36.7,12.6,37.5],[8.6,42.6,9.5,43,9.4,41.4,8.7,41.6],[11,78.5,17,80,27,80,22,77,15,76.8],[51.5,71.3,56,70.7,60,73,68,76.8,64,76.8,57,75,52,72.5],[-68.5,-52.7,-65,-54.8,-68,-55.2,-72,-54,-70,-53]];
+  const WATER=[[46.8,44.5,48.5,46.5,51,47,53,45.5,51,44.3,52.5,42,53,40.5,53.8,37.2,51,36.8,49,37.6,49.5,40.4,48,41.5,47.5,43],[41.5,41.5,39,41,36,41.5,33,42,31,41.2,29,41.2,28,42.3,28.6,43.8,29.7,45.2,30.7,46.4,32,46.4,33.5,46,33,45,35,45.2,36.5,45.2,37.5,44.7,39.5,43.3,41,42.4]];
+
+  // ---- your settings ----
+  const HUB = [28, 30];          // [lat, lon] of Skyline on the globe. Move this to your airport's real position.
+  const LON_START = -70;         // longitude facing the viewer when the globe first appears
+  const LON_END = 45;            // longitude facing the viewer when the globe hands over to the hero
+  const TILT = 0.5;              // how far the north pole leans toward the viewer (radians)
+  const ROUTES = [               // arcs drawn from the hub, in the order they appear: code, city, lat, lon
+    ['JFK', 'New York', 40.64, -73.78],
+    ['LHR', 'London', 51.47, -0.45],
+    ['CPT', 'Cape Town', -33.97, 18.6],
+    ['DXB', 'Dubai', 25.25, 55.36],
+    ['SIN', 'Singapore', 1.36, 103.99],
+    ['HND', 'Tokyo', 35.55, 139.78]
+  ];
+  const CITIES = [               // small background city lights [lat, lon]
+    [48.9,2.4],[50,8.6],[25.3,51.6],[43.7,-79.6],[-1.3,36.9],[40.5,-3.6],[19.1,72.9],[-33.9,151.2],[-26.1,28.2],[41.3,28.8],
+    [28.6,77.1],[13.7,100.7],[22.3,113.9],[37.5,126.4],[40.1,116.6],[33.9,-118.4],[-23.4,-46.5],[19.4,-99.1],[-34.8,-58.5],[55.9,37.4],
+    [6.6,3.3],[9,38.8],[33.4,-7.6],[-37,174.8],[49.2,-123.2],[42,-87.9],[41.8,12.2],[59.6,17.9],[-4.4,15.4],[35.7,51.4]
+  ];
+
+  // ---- land mask -> dots ----
+  function buildMask(w, h) {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    const trace = (poly, dx) => {
+      x.beginPath();
+      for (let i = 0; i < poly.length; i += 2) {
+        const X = (poly[i] + 180) / 360 * w + dx, Y = (90 - poly[i + 1]) / 180 * h;
+        if (i) x.lineTo(X, Y); else x.moveTo(X, Y);
+      }
+      x.closePath();
+      x.fill();
+    };
+    x.fillStyle = '#fff';
+    LAND.forEach(p => [-w, 0, w].forEach(dx => trace(p, dx)));
+    x.globalCompositeOperation = 'destination-out';
+    WATER.forEach(p => [-w, 0, w].forEach(dx => trace(p, dx)));
+    return x.getImageData(0, 0, w, h).data;
+  }
+  const MW = 1440, MH = 720, mask = buildMask(MW, MH);
+  const N = 26000, GA = Math.PI * (3 - Math.sqrt(5)), landPos = [];
+  for (let i = 0; i < N; i++) {
+    const y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), th = i * GA;
+    const x = Math.cos(th) * r, z = Math.sin(th) * r;
+    const lon = Math.atan2(x, z) / D2R, lat = Math.asin(y) / D2R;
+    const px = Math.min(MW - 1, Math.floor((lon + 180) / 360 * MW));
+    const py = Math.min(MH - 1, Math.floor((90 - lat) / 180 * MH));
+    if (mask[(py * MW + px) * 4 + 3] > 128) landPos.push(x * 1.002, y * 1.002, z * 1.002);
+  }
+
+  const ll = (lat, lon) => {
+    const p = lat * D2R, l = lon * D2R;
+    return new THREE.Vector3(Math.cos(p) * Math.sin(l), Math.sin(p), Math.cos(p) * Math.cos(l));
+  };
+
+  // ---- three.js scene ----
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setClearColor(0x000000, 0);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 200);
+  const holder = new THREE.Group();   // positioned and scaled
+  const globe = new THREE.Group();    // spun by the scroll
+  holder.add(globe);
+  scene.add(holder);
+
+  const U = {
+    scale: { value: 1000 },
+    time: { value: 0 },
+    light: { value: new THREE.Vector3(-0.55, 0.5, 0.7).normalize() }
+  };
+
+  // the sphere itself: deep ocean, a lit side, a thin rim of atmosphere and a soft glint
+  const sphere = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 96, 96),
+    new THREE.ShaderMaterial({
+      uniforms: { uLight: U.light },
+      vertexShader: `
+        varying vec3 vN; varying vec3 vV;
+        void main(){
+          vN = normalize(normalMatrix * normal);
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vV = normalize(-mv.xyz);
+          gl_Position = projectionMatrix * mv;
+        }`,
+      fragmentShader: `
+        uniform vec3 uLight; varying vec3 vN; varying vec3 vV;
+        void main(){
+          vec3 N = normalize(vN); vec3 V = normalize(vV); vec3 L = normalize(uLight);
+          float l = clamp(dot(N, L), 0.0, 1.0);
+          vec3 col = mix(vec3(0.012, 0.07, 0.15), vec3(0.045, 0.23, 0.43), smoothstep(0.0, 1.0, l));
+          float fres = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+          col += vec3(0.20, 0.55, 0.95) * fres * (0.30 + 0.70 * l);
+          float spec = pow(max(dot(reflect(-L, N), V), 0.0), 48.0);
+          col += vec3(0.5, 0.75, 1.0) * spec * 0.16;
+          gl_FragColor = vec4(col, 1.0);
+        }`
+    })
+  );
+  globe.add(sphere);
+
+  // land: a dot matrix, lit from the same side as the sphere and fading toward the edge
+  const landGeo = new THREE.BufferGeometry();
+  landGeo.setAttribute('position', new THREE.Float32BufferAttribute(landPos, 3));
+  const landPts = new THREE.Points(landGeo, new THREE.ShaderMaterial({
+    uniforms: {
+      uScale: U.scale, uLight: U.light, uSize: { value: 0.0155 },
+      uA: { value: new THREE.Color(0.2, 0.46, 0.78) }, uB: { value: new THREE.Color(0.84, 0.95, 1.0) }
+    },
+    transparent: true, depthWrite: false,
+    vertexShader: `
+      uniform float uScale; uniform float uSize; uniform vec3 uLight;
+      varying float vLit; varying float vFace;
+      void main(){
+        vec3 n = normalize(normalMatrix * position);
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vec3 v = normalize(-mv.xyz);
+        vLit = smoothstep(-0.15, 0.85, dot(n, normalize(uLight)));
+        vFace = smoothstep(0.02, 0.42, dot(n, v));
+        gl_PointSize = uSize * uScale / (-mv.z);
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `
+      uniform vec3 uA; uniform vec3 uB; varying float vLit; varying float vFace;
+      void main(){
+        float d = length(gl_PointCoord - 0.5);
+        float a = (1.0 - smoothstep(0.32, 0.5, d)) * vFace;
+        if (a < 0.01) discard;
+        gl_FragColor = vec4(mix(uA, uB, vLit), a * 0.95);
+      }`
+  }));
+  landPts.renderOrder = 1;
+  globe.add(landPts);
+
+  // routes: thin great-circle arcs that draw themselves in as you scroll
+  const hubV = ll(HUB[0], HUB[1]);
+  const arcMat = () => new THREE.ShaderMaterial({
+    uniforms: { uDraw: { value: 0 }, uCol: { value: new THREE.Color(0.93, 0.84, 0.62) } },
+    transparent: true, depthWrite: false,
+    vertexShader: `attribute float aT; varying float vT; void main(){ vT = aT; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `
+      uniform float uDraw; uniform vec3 uCol; varying float vT;
+      void main(){
+        if (vT > uDraw) discard;
+        float head = smoothstep(uDraw - 0.35, uDraw, vT);
+        float a = (0.28 + 0.72 * head) * smoothstep(0.0, 0.06, vT);
+        gl_FragColor = vec4(uCol, a);
+      }`
+  });
+  const routes = ROUTES.map(([code, name, lat, lon]) => {
+    const b = ll(lat, lon), ang = hubV.angleTo(b), alt = 0.05 + 0.17 * (ang / Math.PI), s = Math.sin(ang);
+    const at = u => hubV.clone().multiplyScalar(Math.sin((1 - u) * ang) / s)
+      .add(b.clone().multiplyScalar(Math.sin(u * ang) / s)).normalize()
+      .multiplyScalar(1.004 + alt * Math.sin(Math.PI * u));
+    const pos = [], ts = [];
+    for (let k = 0; k <= 96; k++) { const u = k / 96, p = at(u); pos.push(p.x, p.y, p.z); ts.push(u); }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('aT', new THREE.Float32BufferAttribute(ts, 1));
+    const mat = arcMat();
+    const line = new THREE.Line(g, mat);
+    line.renderOrder = 2;
+    line.frustumCulled = false;
+    globe.add(line);
+    return { code, name, v: b, at, mat, draw: 0 };
+  });
+
+  // markers: faint city lights, the six route ends (with a slow pulse) and the hub
+  const mp = [], ms = [], mk = [], mph = [];
+  const addMarker = (v, size, kind, ph) => { mp.push(v.x * 1.006, v.y * 1.006, v.z * 1.006); ms.push(size); mk.push(kind); mph.push(ph); };
+  CITIES.forEach(([la, lo], i) => addMarker(ll(la, lo), 0.022, 0, (i * 0.137) % 1));
+  const destStart = CITIES.length;
+  routes.forEach((r, i) => addMarker(r.v, 0.085, 1, i * 0.23));
+  addMarker(hubV, 0.12, 2, 0);
+  const markGeo = new THREE.BufferGeometry();
+  markGeo.setAttribute('position', new THREE.Float32BufferAttribute(mp, 3));
+  const sizeAttr = new THREE.Float32BufferAttribute(ms, 1);
+  markGeo.setAttribute('aSize', sizeAttr);
+  markGeo.setAttribute('aKind', new THREE.Float32BufferAttribute(mk, 1));
+  markGeo.setAttribute('aPhase', new THREE.Float32BufferAttribute(mph, 1));
+  const markMat = new THREE.ShaderMaterial({
+    uniforms: { uScale: U.scale, uTime: U.time },
+    transparent: true, depthWrite: false,
+    vertexShader: `
+      attribute float aSize; attribute float aKind; attribute float aPhase;
+      uniform float uScale; varying float vKind; varying float vPhase;
+      void main(){
+        vKind = aKind; vPhase = aPhase;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = aSize * uScale / (-mv.z);
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `
+      uniform float uTime; varying float vKind; varying float vPhase;
+      void main(){
+        float d = length(gl_PointCoord - 0.5) * 2.0;
+        if (d > 1.0) discard;
+        float t = fract(uTime * 0.4 + vPhase);
+        vec3 sky = vec3(0.62, 0.86, 1.0); vec3 white = vec3(1.0); vec3 gold = vec3(0.91, 0.84, 0.65);
+        vec3 col = vKind > 1.5 ? (vKind > 2.5 ? white : gold) : (vKind > 0.5 ? white : sky);
+        float coreR = vKind < 0.5 ? 0.55 : (vKind > 2.5 ? 0.45 : 0.24);
+        float core = 1.0 - smoothstep(coreR - 0.12, coreR, d);
+        float ring = (vKind > 0.5 && vKind < 2.5) ? (1.0 - smoothstep(0.0, 0.07, abs(d - mix(0.3, 0.98, t)))) * (1.0 - t) : 0.0;
+        float glow = vKind > 2.5 ? (1.0 - smoothstep(0.0, 1.0, d)) * 0.6 : 0.0;
+        float a = max(max(core, ring * 0.85), glow);
+        if (vKind < 0.5) a *= 0.7;
+        gl_FragColor = vec4(col, a);
+      }`
+  });
+  const markers = new THREE.Points(markGeo, markMat);
+  markers.renderOrder = 3;
+  markers.frustumCulled = false;
+  globe.add(markers);
+
+  // a small light that travels along each drawn route
+  const flowPos = new Float32Array(routes.length * 3);
+  const flowGeo = new THREE.BufferGeometry();
+  const flowAttr = new THREE.BufferAttribute(flowPos, 3);
+  flowGeo.setAttribute('position', flowAttr);
+  flowGeo.setAttribute('aSize', new THREE.Float32BufferAttribute(routes.map(() => 0.045), 1));
+  flowGeo.setAttribute('aKind', new THREE.Float32BufferAttribute(routes.map(() => 3), 1));
+  flowGeo.setAttribute('aPhase', new THREE.Float32BufferAttribute(routes.map(() => 0), 1));
+  const flow = new THREE.Points(flowGeo, markMat);
+  flow.renderOrder = 4;
+  flow.frustumCulled = false;
+  globe.add(flow);
+
+  // atmosphere glow around the limb
+  const atmo = new THREE.Mesh(
+    new THREE.SphereGeometry(1.14, 64, 64),
+    new THREE.ShaderMaterial({
+      transparent: true, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false,
+      vertexShader: `varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `varying vec3 vN; void main(){ float g = pow(smoothstep(0.0, 0.52, abs(vN.z)), 2.2); gl_FragColor = vec4(0.30, 0.65, 1.0, g * 0.85); }`
+    })
+  );
+  atmo.renderOrder = 0;
+  holder.add(atmo);
+
+  // stars
+  const sp = [];
+  for (let i = 0; i < 650; i++) {
+    const r = 30 + Math.random() * 30, u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, s = Math.sqrt(1 - u * u);
+    sp.push(r * s * Math.cos(th), r * u, r * s * Math.sin(th));
+  }
+  const starGeo = new THREE.BufferGeometry();
+  starGeo.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+  const starMat = new THREE.PointsMaterial({ color: 0xcfe6ff, size: 1.4, sizeAttenuation: false, transparent: true, opacity: 0.55, depthWrite: false });
+  const stars = new THREE.Points(starGeo, starMat);
+  stars.renderOrder = -1;
+  scene.add(stars);
+
+  // labels (plain DOM, positioned from the 3D markers every frame)
+  const mkLabel = (text, hub) => {
+    const el = document.createElement('div');
+    el.className = 'glabel' + (hub ? ' hub' : '');
+    el.textContent = text;
+    labelsEl.appendChild(el);
+    return el;
+  };
+  const labels = [{ el: mkLabel('SKY', true), v: hubV, hub: true }]
+    .concat(routes.map((r, i) => ({ el: mkLabel(r.code, false), v: r.v, route: i })));
+
+  // ---- sizing ----
+  let W = 1, H = 1;
+  function resize() {
+    W = sticky.clientWidth; H = sticky.clientHeight;
+    if (!W || !H) return;
+    const pr = Math.min(window.devicePixelRatio || 1, W < 600 ? 2 : 1.75);
+    renderer.setPixelRatio(pr);
+    renderer.setSize(W, H, false);
+    starMat.size = 1.1 * pr;
+    camera.aspect = W / H;
+    camera.updateProjectionMatrix();
+    const tanH = Math.tan(camera.fov * D2R / 2);
+    const zH = 1.4 / tanH, zW = 1.3 / (tanH * camera.aspect);
+    const z = Math.max(zH, zW);
+    camera.position.set(0, 0, z);
+    camera.updateMatrixWorld(true);
+    const halfW = tanH * z * camera.aspect, halfH = tanH * z;
+    const shiftX = camera.aspect >= 1.15 ? clamp(halfW - 1.34, 0, 0.78) : 0;
+    const shiftY = camera.aspect < 1.15 ? halfH * 0.24 : 0;
+    holder.position.set(shiftX, shiftY, 0);
+    U.scale.value = (renderer.domElement.height / 2) / tanH;
+  }
+
+  // ---- scroll ----
+  let gp = 0, sgp = 0, enter = 0, on = false, lastR = '';
+  function measure() {
+    const r = wrap.getBoundingClientRect(), vh = window.innerHeight, total = r.height - vh;
+    gp = total > 0 ? clamp(-r.top / total, 0, 1) : 0;
+    enter = clamp(1 - r.top / vh, 0, 1);
+    on = r.top < vh && r.bottom > vh;
+    const rad = (clamp(r.top / (vh * 0.14), 0, 1) * 34).toFixed(1) + 'px';
+    if (rad !== lastR) { lastR = rad; wrap.style.setProperty('--r', rad); }
+  }
+  addEventListener('scroll', measure, { passive: true });
+  let lastWidth = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== lastWidth) { lastWidth = innerWidth; resize(); measure(); } });
+
+  const tmp = new THREE.Vector3(), nrm = new THREE.Vector3(), toCam = new THREE.Vector3();
+  const t0 = performance.now();
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!on) return;
+    const t = (now - t0) / 1000;
+    sgp += (gp - sgp) * (reduce ? 1 : 0.1);
+    const e = sgp, en = sstep(0, 1, enter);
+
+    const centre = LON_START + (LON_END - LON_START) * e + (reduce ? 0 : Math.sin(t * 0.35) * 2.5);
+    globe.rotation.set(TILT, -centre * D2R, 0);
+    holder.scale.setScalar(0.86 + 0.14 * en);
+    stars.rotation.y = e * 0.3;
+    U.time.value = reduce ? 0 : t;
+
+    // routes
+    routes.forEach((r, i) => {
+      const s = 0.2 + i * 0.09;
+      r.draw = sstep(s, s + 0.27, e);
+      r.mat.uniforms.uDraw.value = r.draw;
+      const j = i * 3;
+      if (r.draw > 0.02) {
+        const u = (reduce ? 0.5 : ((t * 0.16 + i * 0.31) % 1)) * r.draw;
+        const p = r.at(u);
+        flowPos[j] = p.x; flowPos[j + 1] = p.y; flowPos[j + 2] = p.z;
+      } else { flowPos[j] = 0; flowPos[j + 1] = 0; flowPos[j + 2] = 0; }
+      sizeAttr.array[destStart + i] = 0.085 * sstep(0.8, 1, r.draw);
+    });
+    flowAttr.needsUpdate = true;
+    sizeAttr.needsUpdate = true;
+
+    // labels
+    holder.updateMatrixWorld(true);
+    labels.forEach(L => {
+      tmp.copy(L.v); globe.localToWorld(tmp);
+      nrm.copy(tmp).sub(holder.position).normalize();
+      toCam.copy(camera.position).sub(tmp).normalize();
+      const face = nrm.dot(toCam);
+      tmp.project(camera);
+      const x = (tmp.x * 0.5 + 0.5) * W, y = (-tmp.y * 0.5 + 0.5) * H;
+      const shown = (L.hub ? 1 : sstep(0.85, 1, routes[L.route].draw)) * sstep(0.08, 0.3, face) * sstep(0.4, 1, enter);
+      L.el.style.opacity = shown.toFixed(3);
+      L.el.style.transform = `translate3d(${(x + 12).toFixed(1)}px,${(y - 34).toFixed(1)}px,0)`;
+    });
+
+    // copy
+    const s3 = e * 3;
+    stages.forEach((el, i) => {
+      let dd = s3 - (i + 0.5);
+      if (i === 0 && s3 < 0.5) dd = 0;
+      if (i === stages.length - 1 && s3 > stages.length - 0.5) dd = 0;
+      let o = clamp(1 - (Math.abs(dd) - 0.38) / 0.24, 0, 1);
+      if (i === 0) o *= sstep(0.35, 1, enter);
+      el.style.opacity = o.toFixed(3);
+      el.style.transform = `translateY(${clamp(-dd * 44, -26, 26).toFixed(1)}px)`;
+    });
+    barEl.style.transform = `scaleX(${e.toFixed(4)})`;
+
+    renderer.render(scene, camera);
+  }
+
+  resize();
+  measure();
+  requestAnimationFrame(frame);
+})();
+</script>
+
+<!-- mobile menu -->
 <script>
 (() => {
   const menuBtn = document.getElementById('menuBtn');
@@ -507,13 +947,14 @@ html.js .rv.in{opacity:1;transform:none}
   window.addEventListener('resize', () => { if (window.innerWidth > 850) setOpen(false); });
 })();
 </script>
+
+<!-- the intro plays itself on load; any wheel, touch or key press hands control to the visitor -->
 <script>
 (() => {
-  // The intro plays itself on load; any wheel, touch or key press hands control to the visitor.
   const wrapper = document.getElementById('cloudScroll');
   if (window.scrollY >= 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const AUTOPLAY_DURATION = 24000;
+  const AUTOPLAY_DURATION = 10000;
   const SCROLL_KEYS = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Spacebar', 'Home', 'End'];
   const ease = t => -(Math.cos(Math.PI * t) - 1) / 2;
   let active = true, frame = null, startTime = null;
@@ -531,11 +972,12 @@ html.js .rv.in{opacity:1;transform:none}
   function step(now) {
     if (!active) return;
     if (startTime === null) startTime = now;
-    const fullHeight = wrapper.offsetHeight;
-    if (fullHeight <= window.innerHeight) { frame = requestAnimationFrame(step); return; }
+    // autoplay flies through the clouds and stops as the globe arrives; the visitor takes over from there
+    const target = wrapper.offsetHeight - window.innerHeight;
+    if (target <= 0) { frame = requestAnimationFrame(step); return; }
     const t = Math.min(1, (now - startTime) / AUTOPLAY_DURATION);
     // 'instant' stops the page's smooth-scroll CSS from fighting every frame
-    window.scrollTo({ top: ease(t) * fullHeight, left: 0, behavior: 'instant' });
+    window.scrollTo({ top: ease(t) * target, left: 0, behavior: 'instant' });
     if (t < 1) frame = requestAnimationFrame(step); else active = false;
   }
 
@@ -545,15 +987,17 @@ html.js .rv.in{opacity:1;transform:none}
   frame = requestAnimationFrame(step);
 })();
 </script>
+
+<!-- page behaviour -->
 <script>
 (() => {
   const $ = s => document.querySelector(s);
-  const wrap = $('#cloudScroll'), hero = $('#hero'), nav = $('#nav');
+  const wrap = $('#cloudScroll'), gwrap = $('#globeScroll'), hero = $('#hero'), nav = $('#nav'), skip = $('#skip');
 
-  // Skip intro
+  // Skip intro: straight to the hero
   $('#skip').addEventListener('click', () => {
     window.dispatchEvent(new Event('wheel')); // stops the autoplay
-    window.scrollTo({ top: wrap.offsetHeight, left: 0, behavior: 'instant' });
+    window.scrollTo({ top: gwrap.offsetTop + gwrap.offsetHeight - innerHeight, left: 0, behavior: 'instant' });
   });
 
   // Nav state, hero landing, and active link
@@ -562,10 +1006,13 @@ html.js .rv.in{opacity:1;transform:none}
   const links = [...document.querySelectorAll('.nav-links a, .mobile-menu a:not(.check-in)')];
   let current = '';
   function onScroll() {
-    const y = scrollY, end = wrap.offsetHeight - innerHeight;
-    nav.classList.toggle('away', y < end * 0.9);
-    nav.classList.toggle('solid', y > wrap.offsetHeight + innerHeight * 0.4);
-    document.body.classList.toggle('landed', hero.getBoundingClientRect().top < innerHeight * 0.6);
+    const gTop = gwrap.getBoundingClientRect().top, hTop = hero.getBoundingClientRect().top;
+    nav.classList.toggle('away', gTop > innerHeight * 0.5);
+    nav.classList.toggle('solid', hTop < innerHeight * 0.35);
+    skip.classList.toggle('dark', gTop < innerHeight * 0.7);
+    skip.classList.toggle('gone', hTop < innerHeight * 0.6);
+    hero.style.setProperty('--hr', (Math.min(Math.max(hTop / (innerHeight * 0.14), 0), 1) * 34).toFixed(1) + 'px');
+    document.body.classList.toggle('landed', hTop < innerHeight * 0.6);
     let id = 'hero';
     order.forEach(k => { if ($('#' + k).getBoundingClientRect().top <= innerHeight * 0.5) id = k; });
     if (id !== current) {
